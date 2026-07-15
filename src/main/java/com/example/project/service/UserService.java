@@ -21,6 +21,8 @@ public class UserService {
     }
 
     public User getUser(String email, String password) {
+        Objects.requireNonNull(password, "password cannot be null");
+        Objects.requireNonNull(email, "email cannot be null");
         Optional<User> userOptional = userRepository.findUserByEmail(email);
         if (userOptional.isPresent()) {
             if (!userOptional.get().getPassword().equals(password)) {
@@ -41,6 +43,7 @@ public class UserService {
     }
 
     public void addNewUser(User user) {
+        Objects.requireNonNull(user, "user cannot be null");
         Optional<User> userOptional = userRepository.findUserByEmail(user.getEmail());
         if (userOptional.isPresent()) {
             throw new IllegalStateException("email already taken");
@@ -49,6 +52,7 @@ public class UserService {
     }
 
     public void updateUser(String email, User updatedUser) {
+        Objects.requireNonNull(updatedUser, "updatedUser cannot be null");
         Optional<User> userOptional = userRepository.findUserByEmail(email);
         if (userOptional.isEmpty()) {
             throw new IllegalStateException("user with email: " + email + " doesn't exist");

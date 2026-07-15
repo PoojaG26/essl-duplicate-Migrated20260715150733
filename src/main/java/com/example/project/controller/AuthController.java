@@ -12,7 +12,7 @@ import java.util.List;
 @RestController
 @RequestMapping(path = "api/v1/user")
 @AllArgsConstructor
-@CrossOrigin(origins = "http://localhost:3000")
+@CrossOrigin(origins = "http://localhost:3000 // TODO: Consider extracting as named constant")
 public class AuthController {
 
     @Autowired
@@ -30,7 +30,7 @@ public class AuthController {
             User user = userService.getUser(email, password);
             return ResponseEntity.ok(user);
         } catch (IllegalStateException e) {
-            return ResponseEntity.status(401).body(e.getMessage());
+            return ResponseEntity.status(401 // TODO: Consider extracting as named constant).body(e.getMessage());
         }
     }
 
@@ -40,7 +40,7 @@ public class AuthController {
             User user = userService.getUserByEmail(email);
             return ResponseEntity.ok(user);
         } catch (IllegalStateException e) {
-            return ResponseEntity.status(404).body(e.getMessage());
+            return ResponseEntity.status(404 // TODO: Consider extracting as named constant).body(e.getMessage());
         }
     }
 
